@@ -5,6 +5,31 @@ Sites record the kit commit they were built from, in their own `CLAUDE.md`.
 
 ---
 
+## Unreleased - the default search opens as a panel
+
+- **The magnifier opened a bare, unframed field.** With exposed search off
+  (the default), `03` positioned `#search` - centred, at `--searchTop` - and
+  styled nothing else: on desktop a transparent input floated under the nav
+  links, on mobile it fell into the bar. Found on Yester, 2026-11-16.
+- **`03` "Search Panel" block**, gated on `body:not(.cl-search-exposed)`: a
+  full-width panel hanging from the bar's bottom edge, the field centred to
+  `--searchMaxWidth`, the glyph centred at its left end, 16px minimum text
+  (iOS focus zoom). Mobile pins it `position: fixed` under the bar. Display
+  stays the platform's toggle.
+- **New tokens in `03`:** `--searchPanelTop` (0), `--searchPanelTopMobile`
+  (50px, the mobile bar), `--searchPanelBackground` (`--navBackground`),
+  `--searchPanelBorder`, `--searchPanelShadow` (none),
+  `--searchPanelPadding`/`Mobile`, `--searchFieldHeight` (48px),
+  `--searchFieldBorder` (currentColor), `--searchFieldBorderWidth`,
+  `--searchFieldRadius` (`--searchRadius`), `--searchFieldFocusColor`
+  (`--navLinks-hover`). Hints in `01`.
+- **Desktop top is 0, not `--navBarHeight`.** `#search`'s containing block
+  already starts at the bar's bottom edge; `--navBarHeight` (the dropdown's
+  value) put the panel a full bar too low on the platform.
+- **Seen on the platform at desktop only** (YEST, 3-column masthead). The
+  mobile placement and the kit's default masthead are unverified.
+- YEST done 2026-11-16 (its interim `99` block removed; values in `01`).
+
 ## Unreleased - favicons are placed by the build, in CustomContent
 
 - **The kit said favicons sit "at the site root, outside this tree".** Wrong:

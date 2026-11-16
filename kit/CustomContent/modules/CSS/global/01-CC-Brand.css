@@ -330,6 +330,16 @@
     /* --searchRight: calc(var(--navIconsWidth) + 1.5rem); */
     /* --searchWidth: 20rem; */
 
+    /* The default search panel (magnifier toggle, exposed search off). It
+       takes the bar's fill and an outlined field; 03's "Search Panel" block
+       has the rest. */
+    /* --searchPanelShadow: 0 12px 32px rgb(0 0 0 / 0.1); */
+    /* underline-only field: */
+    /* --searchFieldBorderWidth: 0 0 1px; */
+    /* --searchFieldRadius: 0; */
+    /* a mobile bar that is not 50px tall: */
+    /* --searchPanelTopMobile: 60px; */
+
     /* Brand assets. EVERY SVG GOES IN INLINE, as a data URI in this file -
        never a path to an .svg: a referenced .svg does not display on iPhone,
        and lint fails on one. Encode with single quotes inside, and %3C %3E %23

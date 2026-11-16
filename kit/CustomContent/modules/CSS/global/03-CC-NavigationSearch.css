@@ -64,6 +64,29 @@
     /* leaves room for the icon, which sits at the LEFT end by default */
     --searchPadding: 0 0 0 var(--searchHeight);
 
+    /* Search panel - the DEFAULT search, opened by the magnifier (no
+       cl-search-exposed). See "Search Panel" below. The panel takes the
+       bar's own fill so a dark bar opens a dark panel; the field's line is
+       currentColor (--searchText). --searchMaxWidth caps the field here too.
+       --searchPanelTop is measured from #search's containing block, which on
+       desktop starts at the bar's bottom edge - leave it 0.
+       --searchPanelTopMobile is the mobile bar's height (the literal 50px
+       .ctrNavigation uses); a site that changes its mobile bar points this
+       at the same value. Underline-only field: --searchFieldBorderWidth:
+       0 0 1px. */
+    --searchPanelTop: 0;
+    --searchPanelTopMobile: 50px;
+    --searchPanelBackground: var(--navBackground);
+    --searchPanelBorder: var(--global-border);
+    --searchPanelShadow: none;
+    --searchPanelPadding: 1.5rem;
+    --searchPanelPaddingMobile: 1rem;
+    --searchFieldHeight: 48px;
+    --searchFieldBorder: 1px solid currentColor;
+    --searchFieldBorderWidth: 1px;
+    --searchFieldRadius: var(--searchRadius);
+    --searchFieldFocusColor: var(--navLinks-hover);
+
     /* Desktop placement of the exposed bar. #search is absolutely positioned in
        the Layout block below, and by default it is CENTRED - which is what the
        left value expresses: half the bar's own width back from the midline.
@@ -523,6 +546,107 @@ body.cl-nav-over-hero:has(#search.srchCtr:focus-within) {
 
 .wrapper.masthead .srchCtr.tbcnt .searchBoxForm::placeholder {
     color: var(--searchPlaceholderColor);
+}
+
+/* ==================== Search Panel (magnifier toggle) ====================
+   The DEFAULT search: #search hidden until the magnifier opens it. This file
+   used to place #search (centred, at --searchTop) and nothing else, so it
+   opened as a bare transparent field floating under the nav links on
+   desktop, and squeezed into the bar on mobile. Found on Yester, 2026-11-16.
+   It is now a full-width panel hanging from the bar's bottom edge, the field
+   centred inside it with the glyph at its left end. Tune it with the
+   --searchPanel* / --searchField* tokens at the top of this file.
+
+   Gated on body:not(.cl-search-exposed): the exposed bar is a different
+   layout with its own block below, and none of this may reach it.
+   Display is never set here - opening and closing stays the platform's.
+
+   Desktop top is --searchPanelTop (0), NOT --navBarHeight: unlike the nav
+   dropdown, #search's containing block already starts at the bar's bottom
+   edge. --navBarHeight was tried first and dropped the panel a full bar too
+   low on the platform.
+
+   The field is centred with padding on the panel, not auto margins: the
+   platform's inner box (#TopBanner1_clSearch1_containerSearch) ignores
+   margin-inline: auto. */
+body:not(.cl-search-exposed) .wrapper.masthead #search.srchCtr,
+body:not(.cl-search-exposed) #search.srchCtr {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding-block: var(--searchPanelPadding);
+    padding-inline: max(var(--gutter), calc((100% - var(--searchMaxWidth)) / 2));
+    background: var(--searchPanelBackground);
+    border-top: var(--searchPanelBorder);
+    border-bottom: var(--searchPanelBorder);
+    box-shadow: var(--searchPanelShadow);
+    z-index: 999;
+}
+
+body:not(.cl-search-exposed) #search.srchCtr #TopBanner1_clSearch1_containerSearch {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* the glyph is centred on the field's height, at its left end */
+body:not(.cl-search-exposed) #search.srchCtr .icon-search {
+    position: absolute;
+    left: 0;
+    top: calc(var(--searchFieldHeight) / 2);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--navIconSize);
+    height: var(--navIconSize);
+    margin: 0;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Border colour is currentColor, i.e. --searchText, so the line follows the
+   text on a dark or a light panel. Font size never drops below 16px: iOS
+   zooms the page on focus into anything smaller. */
+body:not(.cl-search-exposed) #search.srchCtr .searchBoxForm,
+body:not(.cl-search-exposed) #search.srchCtr .searchBoxForm:focus {
+    width: 100%;
+    height: var(--searchFieldHeight);
+    line-height: var(--searchFieldHeight);
+    margin: 0;
+    padding: 0 0 0 calc(var(--navIconSize) + 0.75rem);
+    border: var(--searchFieldBorder);
+    border-width: var(--searchFieldBorderWidth);
+    border-radius: var(--searchFieldRadius);
+    font-size: max(1rem, var(--search-inputSize));
+    outline: none;
+}
+
+body:not(.cl-search-exposed) #search.srchCtr .searchBoxForm:focus-visible {
+    border-color: var(--searchFieldFocusColor);
+}
+
+@media screen and (min-width: 1024px) {
+    body:not(.cl-search-exposed) .wrapper.masthead #search.srchCtr,
+    body:not(.cl-search-exposed) #search.srchCtr {
+        top: var(--searchPanelTop);
+    }
+}
+
+/* Mobile: out of the bar's flow and pinned under it. Fixed resolves against
+   the viewport, or against the masthead where it carries a transform - both
+   start at the top of the page, so --searchPanelTopMobile is simply the
+   mobile bar's height. */
+@media screen and (max-width: 1024px) {
+    body:not(.cl-search-exposed) .wrapper.masthead #search.srchCtr,
+    body:not(.cl-search-exposed) #search.srchCtr {
+        position: fixed;
+        top: var(--searchPanelTopMobile);
+        padding-block: var(--searchPanelPaddingMobile);
+    }
 }
 
 /* ==================== Navigation Mobile ==================== */
