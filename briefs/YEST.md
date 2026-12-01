@@ -79,7 +79,7 @@ ink 7.01:1. **Fails:** gold on white 2.48:1 - never use gold text on light.
 | `--icon-bag` (01) | from `reference/homepage.html` inline SVG (24 box, 1.4 stroke), written into 01 as a data URI |
 | `--icon-account` (01) | from `reference/homepage.html`, data URI in 01 |
 | `--icon-search` (01) | from `reference/homepage.html`, data URI in 01. Wishlist icon: no kit slot, not added |
-| favicons (site root) | generated from `yester-stacked-gold.png` into the scratchpad at build time, for someone to place at the site root (decided 2026-10-16) |
+| `favicon.ico`, `favicon-96x96.png`, `apple-touch-icon.png` | the crest from `yester-stacked-gold.png` (wordmark cropped off) in gold on an Ink (#1C1A17) square; **placed 2026-11-16** in the CustomContent root, linked at `/sitespecific/customcontent/...?v=1` (no `favicon.svg`). ico holds 16/32/48 |
 
 Footer logo per pack: `yester-horizontal-gold.png` on ink, 220px.
 
@@ -188,7 +188,7 @@ None of this exists yet (2026-10-16). The build cannot create it.
       exactly the ids in section 7, with images. Banner 7's ImagePath is the
       crest; every entry of banner 8 needs an ImagePath; banner 6 needs
       bannerLimit 13 worth (heading + up to 12 logos).
-- [ ] Favicons: place the four generated files at the site root.
+- [x] Favicons: placed 2026-11-16 in the CustomContent root; `default.aspx` links repointed to `/sitespecific/customcontent/`.
 - [ ] Browser QA on the real platform at 375 / 1024 / 1440
       (`docs/QA-CHECKLIST.md`), especially: header height against the
       design's ~77px (03's bar is 115px on desktop and was left as is), nav
