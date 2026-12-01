@@ -1,8 +1,9 @@
 # Brand brief - Pedal Power
 
-Interview 2026-12-01, Q1-Q16 answered; awaiting go-ahead (Q17). Pre-filled
-from the client email and mock-up, then confirmed question by question.
-Anything `?` is outstanding.
+Interview completed and confirmed 2026-12-01; built the same day (fresh,
+clean kit `e3e4e22`). Lint exits 0 (5 known warnings). NEVER RENDERED in a
+browser. Build notes and departures are at the end. Anything `?` is
+outstanding.
 
 Source: Outlook thread "Website Design Call follow up" - Neil (Pedal Power) to
 Nathanael East 2026-11-24, forwarded to Theo 2026-11-30. Attachments: logo PNG,
@@ -41,7 +42,7 @@ was sampled from the mock-up JPEG (7x7 average) and accepted as-is.
 | Token | Value | What it is |
 |---|---|---|
 | `--brand` | `#fa433a` (client) | promo bar, sale stamp, social squares |
-| `--brand-focus` | derived from `--brand` (framework default) | |
+| `--brand-focus` | `#000000` - CHANGED AT BUILD from "derived" | `--brand-dark` follows it and fills/outlines every kit button; the mock-up draws them all black |
 | `--brand-accent` | `#000000` | newsletter button; mock-up draws no filled add-to-cart |
 | `--brand-link` | `#252525` | |
 | `--sale` | `#fa433a` | sale stamp (samples `#FA433B`); struck RRP is grey |
@@ -214,3 +215,50 @@ squares, payment icons, Trustpilot bar, 5-column beige footer, wordmark +
 - "Jimmy Macs" reviews - who supplies the videos, and where do they play?
 - Trustpilot account; Pinterest account.
 - DNS login and Google Analytics access - promised by 2026-11-27.
+
+---
+
+## Build notes (2026-12-01)
+
+What the build found that the interview did not settle, and where the build
+departs from the brief or the mock-up:
+
+- `--brand-focus` is black (see section 2) and `--global-buttonColor` is
+  pinned to `--text-inverse`: with `--text-on-brand` black, the default would
+  draw black text on black buttons.
+- `--font-bold` points at the bold slot (Inter Tight Medium), not the kit's
+  split default of body - the client spec is Medium uppercase for nav and
+  buttons. `--font-heading` and `--font-display` are Bold.
+- Fonts: Google serves Inter Tight as ONE variable file for every weight
+  (same URL for 300/500), so static instances came from Fontsource
+  (`@fontsource/inter-tight@5.3.0`, latin, woff2). No static Inter Tight ttf
+  exists, so body/bold/display are woff2-only and the kit's placeholder ttfs
+  were deleted rather than left as a wrong-face fallback. Accent has woff2
+  (Fontsource) + static ttf (google/fonts).
+- Masthead: `cl-search-exposed cl-nav-2row`, with a 99 block re-pointing
+  03's grid areas to three rows (logo / search+icons / links). First
+  occurrence of a logo row above the search; promote as `--nav2RowAreas` on
+  the second. `--nav2RowHeight: 224px` measured off the mock-up.
+- Two bars from one control: banner 3 entry 1 is lifted into a full-width
+  red promo line in 99 (100vmax shadow + clip-path bleed); entries 2+ are
+  the dark USP row via `--cta*` in 01.
+- Sale stamp: `data-onsale` on the FAF slide (matched case-insensitively),
+  starburst via clip-path, ink BLACK per Q8 (mock-up shows white).
+- NOT BUILT: the product-card brand label (the FAF card has no brand
+  field - MRGL found the same); the header search placeholder "Find your
+  next..." (platform input attribute; `--copy-search` is the PLP facet label,
+  left at "Search"); the Trustpilot bar; the mock-up's footer layout (tokens
+  only - colours, black button, red social squares).
+- Section headings allow `<strong>` in CMS titles for the Bold/Light split
+  (asp:Label does not encode). Unverified that the back office accepts it.
+- `panel-grid-carousel` reads `var(--cardHeight, <clamp>)` and lint FAILS
+  while `--cardHeight` is declared nowhere, so every site using that stripe
+  must set it. Set in 01 here. Kit follow-up: give the stripe a declared
+  default.
+- Section 5's loyalty title is spelled "Make Your Own Road" in the setup
+  sheet (the mock-up's "Roads" taken as a typo against the tagline).
+- Assets: logo trimmed to 800x324 PNG (transparent cutout, masks cleanly);
+  favicons from the script "P" (a separate connected shape in the
+  wordmark), black on opaque white, ico 16/32/48. Photos resized for upload
+  plus a back-office setup sheet in the build machine's
+  `Downloads\PPOW-backoffice-uploads\`.
