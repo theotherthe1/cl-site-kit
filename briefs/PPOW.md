@@ -236,8 +236,9 @@ departs from the brief or the mock-up:
   were deleted rather than left as a wrong-face fallback. Accent has woff2
   (Fontsource) + static ttf (google/fonts).
 - Masthead: `cl-search-exposed cl-nav-2row`, 03's standard two-row grid
-  (logo | search | icons, links below), `--nav2RowHeight: 156px` + a 99
-  row/column gap (03 has none), `--searchHeight: 40px`,
+  (logo | search | icons, links below), `--nav2RowHeight: 144px` + a 99
+  rule centring the links under row 1 (grid height set directly; 03 has
+  no row gap), `--searchHeight: 40px`,
   `--logoWidth: 160px`, search at the 600px default. This DEPARTS from the
   mock-up's three rows: changed 2026-12-02 at Theo's request. 99 keeps one
   rule, `#search.srchCtr { width: min(var(--searchMaxWidth), 100%) }`,
