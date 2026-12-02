@@ -312,11 +312,20 @@
     /* --ctaTitleFontFamily: var(--font-bold); */
     /* --ctaIconSize: 1.5rem; */
 
+    /* SITE-WIDE NAV MODES. Name the body-class modes here and
+       CommonControls/TopSubBanner.ascx adds them to <body> on EVERY page -
+       homepage and interior alike. Space-separated; only cl-search-exposed
+       and cl-nav-2row are honoured (cl-nav-over-hero stays a default.aspx
+       class: it needs a full-bleed image under the bar). Keep default.aspx's
+       <body class> in step, so the homepage holds even before the script.
+       Unset = no modes anywhere. */
+    /* --navModes: cl-search-exposed cl-nav-2row; */
+
     /* Expose the search input inline in the bar instead of behind the
-       magnifier toggle. The MODE is a body class, not a token: add
-       class="cl-search-exposed" to <body> in default.aspx. 03's "Search Bar
-       (Exposed)" block explains why a display token would have been unsafe.
-       Once it is on, these tune it. */
+       magnifier toggle. The MODE is a body class, not a token: name
+       cl-search-exposed in --navModes above. 03's "Search Bar (Exposed)"
+       block explains why a display token would have been unsafe. Once it is
+       on, these tune it. */
     /* --searchMaxWidth: 600px; */
     /* --searchHeight: 40px; */
     /* --searchRadius: 999px; */

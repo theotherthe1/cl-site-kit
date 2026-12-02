@@ -5,6 +5,26 @@ Sites record the kit commit they were built from, in their own `CLAUDE.md`.
 
 ---
 
+## Unreleased - nav modes reach interior pages
+
+- **Interior pages showed the plain bar.** `cl-search-exposed` and
+  `cl-nav-2row` were only ever on `<body>` in `default.aspx`; the PLP, PDP,
+  basket and `pages/` never carried them, so the nav changed shape off the
+  homepage. Found on Pedal Power, 2026-12-02. Every earlier site with a body
+  mode has the same gap.
+- **New `--navModes` token in `01`** (unset by default): space-separated
+  mode names. **`TopSubBanner.ascx`** (renders on every page, inside
+  `<body>`) now carries a small inline, synchronous script that reads it
+  and adds the classes to `<body>`. It runs after the head stylesheets and
+  before paint, so no flash.
+- **Allow-list:** only `cl-search-exposed` and `cl-nav-2row`.
+  `cl-nav-over-hero` needs a full-bleed image under the bar and stays a
+  `default.aspx`-only class.
+- `default.aspx` keeps its `<body class>` too (the homepage holds even
+  before the script); keep the two in step.
+- **Not yet rendered anywhere.** PPOW done 2026-12-02. To fix an older
+  site: re-stamp `TopSubBanner.ascx` and set `--navModes` in its `01`.
+
 ## Unreleased - carousel arrows hide when there is nothing to scroll
 
 - **Empty arrow buttons on short carousels.** When every slide already fits,

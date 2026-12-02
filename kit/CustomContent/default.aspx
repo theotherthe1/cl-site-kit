@@ -46,7 +46,10 @@
      hides the magnifier toggle. The two are unrelated - use either, both or
      neither. See 03, "Search Bar (Exposed)", and the --search* tokens in 01.
 
-     Interior pages never carry it. -->
+     cl-search-exposed and cl-nav-2row are SITE-WIDE: name them in --navModes
+     in 01 and TopSubBanner.ascx adds them on every page, interior included.
+     Repeat them here too so the homepage holds even before that script.
+     cl-nav-over-hero is homepage-only - interior pages never carry it. -->
 <body runat="server">
     <skm:form id="form2" method="post" runat="server">
         <%-- Platform scaffolding. Every .aspx must keep all of this: both

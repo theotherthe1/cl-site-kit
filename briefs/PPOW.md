@@ -235,7 +235,9 @@ departs from the brief or the mock-up:
   exists, so body/bold/display are woff2-only and the kit's placeholder ttfs
   were deleted rather than left as a wrong-face fallback. Accent has woff2
   (Fontsource) + static ttf (google/fonts).
-- Masthead: `cl-search-exposed cl-nav-2row`, 03's standard two-row grid
+- Masthead: `cl-search-exposed cl-nav-2row` site-wide via `--navModes`
+  (first site on the new TopSubBanner mechanism, see CHANGELOG), 03's
+  standard two-row grid
   (logo | search | icons, links below), `--nav2RowHeight: 144px` + a 99
   rule centring the links under row 1 (grid height set directly; 03 has
   no row gap), `--searchHeight: 40px`,
