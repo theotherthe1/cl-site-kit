@@ -235,10 +235,14 @@ departs from the brief or the mock-up:
   exists, so body/bold/display are woff2-only and the kit's placeholder ttfs
   were deleted rather than left as a wrong-face fallback. Accent has woff2
   (Fontsource) + static ttf (google/fonts).
-- Masthead: `cl-search-exposed cl-nav-2row`, with a 99 block re-pointing
-  03's grid areas to three rows (logo / search+icons / links). First
-  occurrence of a logo row above the search; promote as `--nav2RowAreas` on
-  the second. `--nav2RowHeight: 224px` measured off the mock-up.
+- Masthead: `cl-search-exposed cl-nav-2row`, 03's standard two-row grid
+  (logo | search | icons, links below) at the default `--nav2RowHeight`,
+  `--logoWidth: 160px`, search at the 600px default. This DEPARTS from the
+  mock-up's three rows: changed 2026-12-02 at Theo's request. 99 keeps one
+  rule, `#search.srchCtr { width: min(var(--searchMaxWidth), 100%) }`,
+  because 03 centres the search in its 1fr cell without giving it a width,
+  so it would shrink-wrap. PPOW is the first cl-nav-2row site; that rule
+  belongs in 03 when the next one appears.
 - Two bars from one control: banner 3 entry 1 is lifted into a full-width
   red promo line in 99 (100vmax shadow + clip-path bleed); entries 2+ are
   the dark USP row via `--cta*` in 01.
