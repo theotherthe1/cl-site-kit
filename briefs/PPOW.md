@@ -260,9 +260,9 @@ departs from the brief or the mock-up:
   so `order` flips them. Same rules in sections 2/4, 3 and 6.
 - Post-build retunes (2026-12-02, Theo): promo line white bold on red
   (overrides Q8 for that line only); product tiles `mix-blend-mode:
-  multiply` onto the grey; product-rail arrows hidden when Splide disables
-  both (too few slides; a `:has()` rule - candidate for 05, since every
-  carousel wants it); logo strip 3.5rem, perPage 6/4/2, greyscale +
+  multiply` onto the grey; carousel arrows hidden when Splide disables
+  both (too few slides; promoted straight into `05` for every carousel,
+  see CHANGELOG); logo strip 3.5rem, perPage 6/4/2, greyscale +
   brightness/contrast lift + multiply to drop pale logo tiles.
 - `panel-grid-carousel` reads `var(--cardHeight, <clamp>)` and lint FAILS
   while `--cardHeight` is declared nowhere, so every site using that stripe

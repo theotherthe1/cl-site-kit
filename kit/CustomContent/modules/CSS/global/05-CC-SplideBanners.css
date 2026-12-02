@@ -130,6 +130,17 @@
     [data-splide-opts] .splide__arrow--next { right: 0.4rem; }
 }
 
+/* Nothing to scroll - hide the pair. When every slide already fits, Splide
+   disables BOTH arrows, which otherwise render as two empty controls. One
+   arrow disabled alone - the start or end of a non-rewinding carousel -
+   still shows. Keyed on the disabled attributes rather than Splide's
+   is-overflow class so it holds whatever the type/rewind options. (0,6,0)
+   beats any stripe's or .CC-SplideArrowsTop's display on .splide__arrows.
+   First seen on PPOW's product rails. */
+[data-splide-opts] .splide__arrows:has(.splide__arrow--prev:disabled):has(.splide__arrow--next:disabled) {
+    display: none;
+}
+
 /* Arrows-top utility -- move arrows above the carousel */
 .CC-SplideArrowsTop .splide__arrow {
     position: static;

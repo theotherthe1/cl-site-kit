@@ -5,6 +5,21 @@ Sites record the kit commit they were built from, in their own `CLAUDE.md`.
 
 ---
 
+## Unreleased - carousel arrows hide when there is nothing to scroll
+
+- **Empty arrow buttons on short carousels.** When every slide already fits,
+  Splide disables both arrows and they rendered as two dead controls. Found
+  on Pedal Power's product rails, 2026-12-02.
+- **`05` hides `.splide__arrows` when BOTH arrows are `:disabled`**, for
+  every `[data-splide-opts]` carousel. One disabled arrow alone (the start or
+  end of a non-rewinding carousel) still shows. Keyed on the disabled
+  attributes, not `is-overflow`, so type/rewind do not matter. (0,6,0), so
+  no stripe or `.CC-SplideArrowsTop` display rule overrides it.
+- **Needs `:has()`**: every current evergreen browser has it. In an older
+  browser the rule is ignored and the arrows show as before.
+- **Not yet rendered anywhere.** PPOW done 2026-12-02 (its interim
+  `CC-Home` rule removed). Other sites pick it up when they re-stamp `05`.
+
 ## Unreleased - the default search opens as a panel
 
 - **The magnifier opened a bare, unframed field.** With exposed search off
