@@ -254,8 +254,16 @@ departs from the brief or the mock-up:
   next..." (platform input attribute; `--copy-search` is the PLP facet label,
   left at "Search"); the Trustpilot bar; the mock-up's footer layout (tokens
   only - colours, black button, red social squares).
-- Section headings allow `<strong>` in CMS titles for the Bold/Light split
-  (asp:Label does not encode). Unverified that the back office accepts it.
+- Section headings (2026-12-02, Theo): Bold = TITLE field, Light =
+  DESCRIPTION field, one line, "_" after whichever ends it. Replaces the
+  earlier `<strong>`-in-title idea. Banner markup emits desc before title,
+  so `order` flips them. Same rules in sections 2/4, 3 and 6.
+- Post-build retunes (2026-12-02, Theo): promo line white bold on red
+  (overrides Q8 for that line only); product tiles `mix-blend-mode:
+  multiply` onto the grey; product-rail arrows hidden when Splide disables
+  both (too few slides; a `:has()` rule - candidate for 05, since every
+  carousel wants it); logo strip 3.5rem, perPage 6/4/2, greyscale +
+  brightness/contrast lift + multiply to drop pale logo tiles.
 - `panel-grid-carousel` reads `var(--cardHeight, <clamp>)` and lint FAILS
   while `--cardHeight` is declared nowhere, so every site using that stripe
   must set it. Set in 01 here. Kit follow-up: give the stripe a declared
